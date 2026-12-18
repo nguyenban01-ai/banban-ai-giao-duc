@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ban Bình An — Hệ sinh thái AI Thực chiến cho Giáo viên &amp; Quản lý Giáo dục</title>
+  <meta name="description" content="Ứng dụng AI thực chiến để giải phóng thời gian, nâng tầm bản lĩnh và làm chủ cuộc đời. Cẩm nang NotebookLM &amp; Gemini miễn phí, Bộ sản phẩm số 299.000đ và Khóa học Làm Chủ Nền Số – Quản Lý Kiến Tạo.">
+  <meta property="og:title" content="Hệ sinh thái AI Thực chiến cho Giáo viên &amp; Quản lý Giáo dục — banban.io.vn">
+  <meta property="og:description" content="Dành riêng cho Giáo viên &amp; Cán bộ Quản lý Giáo dục (35–55 tuổi, không cần biết lập trình). Nhận ngay Cẩm nang xử lý công văn trong 15 phút miễn phí!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://banban.io.vn/">
+  <style>
+    :root {
+      --primary: #144d7a;
+      --primary-dark: #0d3657;
+      --primary-soft: #eef5fb;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --zalo: #0068ff;
+      --zalo-hover: #0052cc;
+      --success: #15803d;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 66px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #1d6fa8);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-zalo {
+      background: var(--zalo);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 104, 255, 0.25);
+    }
+
+    .btn-zalo:hover {
+      background: var(--zalo-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.26);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.88rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(150deg, #0d3657 0%, #144d7a 58%, #1a6499 100%);
+      color: #fff;
+      padding: 58px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero .slogan {
+      font-size: 1.08rem;
+      color: #e0f2fe;
+      border-left: 4px solid #f59e0b;
+      padding-left: 14px;
+      margin: 16px 0 22px;
+      font-style: italic;
+    }
+
+    .hero-points {
+      list-style: none;
+      margin-bottom: 26px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.98rem;
+      color: #f1f5f9;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-card h2 {
+      color: var(--primary);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+    }
+
+    section.alt {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Lead Magnet Section */
+    .lead-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 0.96rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .prompt-preview {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .prompt-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .prompt-text {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.87rem;
+      color: #334155;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 14px 32px rgba(20, 77, 122, 0.14);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-tier {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .price-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      min-height: 52px;
+    }
+
+    .price-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .price-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-card .check-list {
+      flex-grow: 1;
+      margin-top: 4px;
+    }
+
+    /* Course Syllabus */
+    .module-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .module-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .module-item strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .module-item span {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Author */
+    .author-box {
+      background: var(--primary-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #1d6fa8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary-dark), #195e92);
+      color: #fff;
+      text-align: center;
+      padding: 56px 18px;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: #e0f2fe;
+      font-size: 1.02rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .modal h3 {
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      padding-right: 30px;
+    }
+
+    .syntax-box {
+      background: #f8fafc;
+      border: 1px dashed var(--primary);
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 12px 0;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* Floating Zalo Button */
+    .zalo-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      background: var(--zalo);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 22px rgba(0, 104, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zalo-float:hover {
+      background: var(--zalo-hover);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .lead-box,
+      .grid-3,
+      .grid-2,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card h3 {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        gap: 12px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .author-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .author-avatar {
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 40px 0 46px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .lead-box {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">BBA</span>
+        <span>
+          Ban Bình An
+          <small>AI Thực chiến Giáo dục • banban.io.vn</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở trình đơn">☰ Danh mục</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#giai-phap">Giải pháp AI</a>
+        <a href="#tai-lieu-mien-phi">Tài liệu miễn phí</a>
+        <a href="#khoa-hoc">Khóa học</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-zalo btn-sm">Vào nhóm Zalo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Phần mở đầu (Hero) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Dành riêng cho Giáo viên &amp; Cán bộ Quản lý Giáo dục (35–55 tuổi)</span>
+        <h1>Làm chủ Trợ lý AI trong công việc nhà trường — Không cần biết lập trình</h1>
+        <p class="slogan">“Ứng dụng AI thực chiến để giải phóng thời gian, nâng tầm bản lĩnh và làm chủ cuộc đời”</p>
+        <ul class="hero-points">
+          <li>✅ Tóm tắt công văn dài 30–50 trang &amp; soạn kế hoạch chuẩn mực chỉ trong 15 phút.</li>
+          <li>✅ Tự tạo bài giảng tương tác HTML chạy thẳng trên máy tính lớp học, không cần cài app.</li>
+          <li>✅ Ngôn ngữ thuần Việt dễ hiểu, cầm tay chỉ việc từng nút bấm bởi thầy Nguyễn Ngô Ban.</li>
+        </ul>
+        <div class="hero-cta">
+          <a href="#tai-lieu-mien-phi" class="btn btn-accent">Nhận Cẩm Nang 15 Phút (Miễn phí)</a>
+          <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-zalo">Tham gia Nhóm Zalo Cộng đồng</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Quà tặng mở đầu dành cho Quý Thầy Cô</h2>
+        <p>Tải ngay cuốn <strong>Cẩm nang dùng NotebookLM &amp; Gemini xử lý công văn, soạn kế hoạch trường học trong 15 phút</strong> kèm 5+ mẫu câu lệnh sao chép dùng ngay.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <strong>15 phút</strong>
+            <span>Xong 1 kế hoạch</span>
+          </div>
+          <div class="stat-box">
+            <strong>0 dòng code</strong>
+            <span>100% tiếng Việt</span>
+          </div>
+          <div class="stat-box">
+            <strong>Miễn phí</strong>
+            <span>Cẩm nang &amp; Zalo</span>
+          </div>
+        </div>
+        <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Vào Nhóm Zalo Tải Tài Liệu Ngay →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giải pháp AI cho giáo viên -->
+  <section id="giai-phap">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Giải pháp thực tế</span>
+        <h2>Vì sao Thầy Cô 35–55 tuổi nên bắt đầu dùng AI ngay hôm nay?</h2>
+        <p>AI không thay thế trái tim và kinh nghiệm sư phạm của Thầy Cô — AI chỉ gánh phần giấy tờ lặp lại để Thầy Cô có thời gian cho học trò và gia đình.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📑</div>
+          <h3>Xử lý công văn không sợ bịa số liệu</h3>
+          <p>Phối hợp <strong>NotebookLM</strong> (chỉ đọc đúng văn bản gốc Thầy Cô đưa vào, trích dẫn rõ từng trang) với <strong>Gemini</strong> để soạn Kế hoạch, Báo cáo chuẩn thể thức hành chính.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Bài giảng tương tác sinh động</h3>
+          <p>Tạo trò chơi trắc nghiệm, vòng quay gọi tên, thẻ ôn tập tương tác bằng tệp HTML siêu nhẹ — mở ngay trên mọi máy tính trường học kể cả máy cấu hình yếu.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Học chậm rãi, không thuật ngữ khó</h3>
+          <p>Toàn bộ tài liệu và buổi hướng dẫn Google Meet được trình bày bằng ngôn ngữ ngành giáo dục quen thuộc, phóng to cỡ chữ rõ ràng, hỗ trợ trực tiếp trên Zalo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Khu vực tải tài liệu mồi miễn phí -->
+  <section id="tai-lieu-mien-phi" class="alt">
+    <div class="container">
+      <div class="lead-box">
+        <div>
+          <span class="section-tag">Quà tặng miễn phí 100%</span>
+          <h2 style="color: var(--primary-dark); font-size: clamp(1.35rem, 2.5vw, 1.85rem); margin-bottom: 10px;">
+            Cẩm nang dùng NotebookLM &amp; Gemini xử lý công văn, soạn kế hoạch trường học trong 15 phút
+          </h2>
+          <p style="color: var(--text-muted);">Chỉ cần biết mở trình duyệt và Sao chép – Dán, Thầy Cô áp dụng được ngay cho công văn ngày mai:</p>
+          <ul class="check-list">
+            <li>Quy trình 3 bước (15 phút) biến công văn dài 40 trang thành bảng đầu việc rõ người, rõ hạn nộp.</li>
+            <li>Bộ 5+ mẫu câu lệnh thực chiến cho Kế hoạch năm học, Báo cáo sơ kết, Tin nhắn phụ huynh, Bài phát biểu.</li>
+            <li>3 nguyên tắc bảo mật thông tin học sinh &amp; giáo viên khi sử dụng công cụ AI.</li>
+            <li>Vé mời tham dự <strong>Buổi chia sẻ trực tuyến 90 phút miễn phí qua Google Meet</strong> hằng tháng.</li>
+          </ul>
+          <div class="hero-cta">
+            <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-zalo">Vào Nhóm Zalo Nhận PDF Miễn Phí</a>
+          </div>
+        </div>
+
+        <div class="prompt-preview">
+          <div class="prompt-preview-head">
+            <span>📌 Dùng thử 1 câu lệnh mẫu trong Cẩm nang</span>
+            <button type="button" class="btn btn-outline btn-sm" id="copySampleBtn">Sao chép</button>
+          </div>
+          <div class="prompt-text" id="samplePrompt">Tôi là [Hiệu trưởng / Tổ trưởng / Giáo viên] tại trường [Tên trường].
+Hãy đọc kỹ công văn tôi vừa tải lên NotebookLM và tóm tắt giúp tôi:
+1. Mục tiêu trọng tâm và những điểm MỚI đáng chú ý.
+2. Bảng đầu việc bắt buộc gồm 4 cột: STT | Nội dung | Hạn nộp | Bộ phận phụ trách.
+Yêu cầu: Chỉ trích xuất từ văn bản gốc, không suy diễn thêm.</div>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            👉 Toàn bộ Cẩm nang PDF và hơn 50 mẫu câu lệnh nâng cao được chia sẻ trong cộng đồng Zalo <strong>Ban Bình An</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thông tin khóa học chủ lực -->
+  <section id="khoa-hoc">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Khóa học trực tuyến chủ lực</span>
+        <h2>Làm Chủ Nền Số – Quản Lý Kiến Tạo</h2>
+        <p>Chương trình <strong>4–5 buổi thực chiến trực tiếp qua Google Meet</strong> (sĩ số giới hạn 6–8 thầy cô/lớp) giúp Thầy Cô thành thạo trọn bộ trợ lý AI phục vụ giảng dạy và quản trị nhà trường.</p>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="module-list">
+          <div class="module-item">
+            <strong>Buổi 1: Tư duy làm chủ AI &amp; Trợ lý văn thư cá nhân</strong>
+            <span>Thiết lập bộ đôi NotebookLM + Gemini đúng chuẩn cho riêng trường/môn dạy của Thầy Cô; bóc tách công văn nhanh, chính xác 100% căn cứ.</span>
+          </div>
+          <div class="module-item">
+            <strong>Buổi 2: Tự động hóa Kế hoạch, Báo cáo &amp; Hồ sơ chuyên môn</strong>
+            <span>Thực hành trực tiếp xây dựng Kế hoạch năm học, Kế hoạch tổ chuyên môn, Báo cáo sơ kết/tổng kết, Tờ trình và Nhận xét học sinh nhanh gọn.</span>
+          </div>
+          <div class="module-item">
+            <strong>Buổi 3: Thiết kế Bài giảng tương tác HTML không cần lập trình</strong>
+            <span>Hướng dẫn từng bước tạo trò chơi ôn tập, trắc nghiệm trực quan chạy mượt trên mọi máy tính trường học không cần cài phần mềm.</span>
+          </div>
+          <div class="module-item">
+            <strong>Buổi 4: Nâng tầm quản trị, giao tiếp phụ huynh &amp; thuyết trình</strong>
+            <span>Ứng dụng AI lập kế hoạch sinh hoạt chuyên môn, viết bài phát biểu chạm cảm xúc và tổ chức công việc khoa học cho cán bộ quản lý.</span>
+          </div>
+          <div class="module-item">
+            <strong>Buổi 5: Hoàn thiện sản phẩm cá nhân &amp; Quy trình 20 phút/ngày</strong>
+            <span>Chấm chữa trực tiếp sản phẩm của từng học viên, giải đáp vướng mắc riêng và đóng gói quy trình làm việc nhẹ nhàng bền vững.</span>
+          </div>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--primary);">
+          <span class="section-tag">Cam kết đồng hành tận tâm</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Điểm khác biệt của lớp thầy Nguyễn Ngô Ban</h3>
+          <ul class="check-list">
+            <li><strong>Sĩ số nhỏ (6–8 học viên/lớp):</strong> Cầm tay chỉ việc từng người, không dạy đại trà hàng trăm người rồi bỏ mặc.</li>
+            <li><strong>Chia 2 chặng 45 phút/buổi:</strong> Có giải lao 5 phút giữa giờ giúp thầy cô đỡ mỏi mắt, học nhẹ nhàng buổi tối.</li>
+            <li><strong>Có video xem lại trọn đời:</strong> Bận họp hoặc coi thi đột xuất vẫn xem lại rõ nét và được học bù khóa sau miễn phí.</li>
+            <li><strong>Tặng kèm miễn phí Bộ Sản Phẩm Số (299.000đ):</strong> Sở hữu ngay trọn bộ Thư viện Prompt, Mẫu HTML và E-book A–Z.</li>
+            <li><strong>Hỗ trợ trực tiếp 3 tháng sau khóa học</strong> trong nhóm Zalo riêng dành cho học viên.</li>
+          </ul>
+          <div style="background: var(--primary-soft); border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+            <div style="font-size: 0.9rem; color: var(--text-muted);">Học phí trọn khóa (4–5 buổi thực chiến):</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">1.200.000đ <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">/ học viên</span></div>
+          </div>
+          <button type="button" class="btn btn-accent" style="width: 100%;" onclick="openModal('khoa-hoc')">Đăng ký Giữ suất Khóa học</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bảng giá Hệ sinh thái -->
+  <section id="bang-gia" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Lựa chọn linh hoạt</span>
+        <h2>Bảng giá Hệ sinh thái AI Giáo dục</h2>
+        <p>Thầy Cô có thể bắt đầu hoàn toàn miễn phí, chọn Bộ sản phẩm số tự áp dụng hoặc tham gia Khóa học cầm tay chỉ việc trực tiếp.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Gói 1: Miễn phí -->
+        <div class="price-card">
+          <div class="price-tier">Bước 1 • Khởi đầu</div>
+          <h3>Cẩm nang 15 phút &amp; Cộng đồng Zalo</h3>
+          <div class="price-num">0đ</div>
+          <div class="price-sub">Hoàn toàn miễn phí dành cho mọi giáo viên</div>
+          <ul class="check-list">
+            <li>Cẩm nang PDF dùng NotebookLM &amp; Gemini xử lý công văn trong 15 phút.</li>
+            <li>5+ mẫu câu lệnh sao chép áp dụng ngay.</li>
+            <li>Tham gia nhóm Zalo cộng đồng hỏi đáp hằng ngày.</li>
+            <li>Tham dự buổi chia sẻ Google Meet 90 phút miễn phí.</li>
+          </ul>
+          <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Vào nhóm Zalo ngay</a>
+        </div>
+
+        <!-- Gói 2: Bộ sản phẩm số 299k -->
+        <div class="price-card featured">
+          <span class="ribbon">PHỔ BIẾN • TỰ ÁP DỤNG NGAY</span>
+          <div class="price-tier">Bước 2 • Bộ Sản Phẩm Số</div>
+          <h3>Bộ Công Cụ AI Thực Chiến Ngành Giáo Dục</h3>
+          <div class="price-num">299.000đ</div>
+          <div class="price-sub">Thanh toán 1 lần • Sở hữu trọn đời &amp; cập nhật theo năm học</div>
+          <ul class="check-list">
+            <li><strong>Thư viện 50+ Prompt chuẩn ngành giáo dục:</strong> Công văn, Kế hoạch 5512/2345, Báo cáo, Nhận xét học bạ, Họp phụ huynh.</li>
+            <li><strong>Bộ mẫu Bài giảng tương tác HTML:</strong> Trò chơi ôn tập, trắc nghiệm trực quan chỉ việc thay câu hỏi là dạy ngay.</li>
+            <li><strong>E-book hướng dẫn AI từ A–Z:</strong> Có ảnh chụp từng nút bấm rõ ràng, không thuật ngữ khó hiểu.</li>
+            <li>Bàn giao qua Google Drive chỉ trong 5–15 phút.</li>
+          </ul>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="openModal('bo-san-pham')">Sở hữu Bộ 299.000đ</button>
+        </div>
+
+        <!-- Gói 3: Khóa học 1.200k -->
+        <div class="price-card">
+          <div class="price-tier">Bước 3 • Kèm cặp trực tiếp</div>
+          <h3>Khóa học "Làm Chủ Nền Số – Quản Lý Kiến Tạo"</h3>
+          <div class="price-num">1.200.000đ</div>
+          <div class="price-sub">Trọn khóa 4–5 buổi Google Meet • Tối đa 8 học viên/lớp</div>
+          <ul class="check-list">
+            <li>4–5 buổi thực chiến trực tiếp qua Google Meet cùng thầy Nguyễn Ngô Ban.</li>
+            <li><strong>Tặng miễn phí toàn bộ Bộ Sản Phẩm Số (299.000đ).</strong></li>
+            <li>Sửa bài thực tế trên chính công văn &amp; bài giảng của Thầy Cô.</li>
+            <li>Video quay màn hình xem lại trọn đời + Hỗ trợ Zalo riêng 3 tháng.</li>
+          </ul>
+          <button type="button" class="btn btn-accent" style="width: 100%;" onclick="openModal('khoa-hoc')">Đăng ký Khóa học</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giới thiệu người chia sẻ -->
+  <section>
+    <div class="container">
+      <div class="author-box">
+        <div class="author-avatar">NB</div>
+        <div>
+          <span class="section-tag">Người đồng hành cùng Thầy Cô</span>
+          <h2 style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.45rem;">Nguyễn Ngô Ban (Ban Bình An)</h2>
+          <p style="color: var(--text-muted); margin-bottom: 12px;">
+            Người xây dựng hệ sinh thái <strong>AI Thực chiến cho Giáo viên &amp; Cán bộ Quản lý Giáo dục</strong> tại <strong>banban.io.vn</strong>. Với tâm huyết biến công nghệ phức tạp trở nên gần gũi, dễ dùng nhất cho đội ngũ nhà giáo độ tuổi 35–55, mọi tài liệu và bài giảng đều xuất phát từ thực tế công việc trường học — nói không với lý thuyết suông.
+          </p>
+          <p style="font-weight: 700; color: var(--primary);">
+            “Ứng dụng AI thực chiến để giải phóng thời gian, nâng tầm bản lĩnh và làm chủ cuộc đời.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Câu hỏi thường gặp -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Giải đáp nhanh</span>
+        <h2>Những câu hỏi Thầy Cô thường băn khoăn</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">1. Tôi ngoài 45 tuổi, không rành máy tính có học và dùng được không? <span>+</span></button>
+          <div class="faq-a">Hoàn toàn được ạ! Toàn bộ công cụ (NotebookLM, Gemini) đều sử dụng bằng tiếng Việt thông thường như khi Thầy Cô nhắn tin Zalo. Tài liệu có ảnh chụp từng nút bấm và trong khóa học em hướng dẫn chậm rãi từng bước.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">2. Máy tính ở nhà/trường cấu hình yếu có chạy được không? <span>+</span></button>
+          <div class="faq-a">Chạy rất mượt ạ! Các công cụ AI của Google hoạt động trực tiếp trên trình duyệt web, và các mẫu bài giảng tương tác HTML cũng cực kỳ gọn nhẹ — máy tính 4GB RAM hoặc điện thoại thông minh đều sử dụng tốt.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">3. Nếu đăng ký Khóa học nhưng bận họp đột xuất lỡ mất 1 buổi thì sao? <span>+</span></button>
+          <div class="faq-a">Mỗi buổi học qua Google Meet đều được ghi hình sắc nét và gửi lại vào nhóm lớp ngay sáng hôm sau. Ngoài ra Thầy Cô còn được hỏi bài trực tiếp trong nhóm Zalo lớp học hoặc vào học bù ở khóa tháng kế tiếp hoàn toàn miễn phí.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">4. Mua Bộ sản phẩm số 299.000đ xong tôi nhận tài liệu bằng cách nào? <span>+</span></button>
+          <div class="faq-a">Ngay sau khi xác nhận đăng ký qua nhóm/tin nhắn Zalo, em sẽ gửi trực tiếp đường dẫn Google Drive chứa toàn bộ Thư viện Prompt, Mẫu bài giảng tương tác HTML và E-book trong vòng 5–15 phút để Thầy Cô tải về dùng mãi mãi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kêu gọi hành động cuối trang -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Sẵn sàng tiết kiệm hàng chục giờ giấy tờ mỗi tháng?</h2>
+      <p>Tham gia ngay Nhóm Zalo Cộng đồng miễn phí để tải Cẩm nang 15 phút và nhận lịch buổi chia sẻ trực tuyến gần nhất cùng thầy Nguyễn Ngô Ban.</p>
+      <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-accent" style="font-size: 1.05rem; padding: 14px 28px;">
+        Tham gia Nhóm Zalo Cộng Đồng Ngay →
+      </a>
+    </div>
+  </section>
+
+  <!-- Chân trang -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong style="color: #fff;">Nguyễn Ngô Ban / Ban Bình An</strong><br>
+        Hệ sinh thái AI Thực chiến cho Giáo viên &amp; Cán bộ Quản lý Giáo dục
+      </div>
+      <div>
+        Website: <a href="https://banban.io.vn" style="color: #93c5fd; text-decoration: underline;">banban.io.vn</a> •
+        Zalo: <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" style="color: #93c5fd; text-decoration: underline;">Nhóm Cộng đồng AI Giáo dục</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút Zalo nổi gọn nhẹ -->
+  <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="zalo-float" aria-label="Tham gia nhóm Zalo cộng đồng">
+    💬 Nhóm Zalo AI Giáo Dục
+  </a>
+
+  <!-- Hộp thoại hướng dẫn đăng ký -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Đóng">×</button>
+      <h3 id="modalTitle">Hướng dẫn đăng ký</h3>
+      <p id="modalDesc" style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px;"></p>
+      <div style="font-size: 0.88rem; color: var(--text-muted);">Cú pháp nhắn Zalo / Chuyển khoản:</div>
+      <div class="syntax-box" id="modalSyntax">HO TEN + SDT + BO AI 299</div>
+      <div style="display: grid; gap: 10px; margin-top: 14px;">
+        <button type="button" class="btn btn-outline" id="copySyntaxBtn">Sao chép cú pháp đăng ký</button>
+        <a href="https://zalo.me/g/nhom-ai-giao-duc" target="_blank" rel="noopener" class="btn btn-zalo">Mở Nhóm Zalo để xác nhận ngay →</a>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
+        Thầy Nguyễn Ngô Ban sẽ xác nhận và bàn giao tài liệu / giữ suất lớp học trong 5–15 phút.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép thành công!</div>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          navLinks.classList.toggle("open");
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+          });
+        });
+      }
+
+      var toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("Vui lòng bôi đen và sao chép thủ công!");
+        }
+        document.body.removeChild(ta);
+      }
+
+      var copySampleBtn = document.getElementById("copySampleBtn");
+      var samplePrompt = document.getElementById("samplePrompt");
+      if (copySampleBtn && samplePrompt) {
+        copySampleBtn.addEventListener("click", function () {
+          copyText(samplePrompt.textContent.trim(), "Đã sao chép câu lệnh mẫu!");
+        });
+      }
+
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.parentElement;
+          item.classList.toggle("open");
+        });
+      });
+
+      var modal = document.getElementById("registerModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var modalSyntax = document.getElementById("modalSyntax");
+      var closeModal = document.getElementById("closeModal");
+      var copySyntaxBtn = document.getElementById("copySyntaxBtn");
+
+      window.openModal = function (type) {
+        if (type === "bo-san-pham") {
+          modalTitle.textContent = "Đăng ký Bộ Sản Phẩm Số (299.000đ)";
+          modalDesc.textContent = "Trọn bộ Thư viện 50+ Prompt chuẩn ngành giáo dục, Bộ mẫu Bài giảng tương tác HTML và E-book hướng dẫn A–Z. Vào nhóm Zalo và gửi cú pháp sau để nhận mã QR & link tải Google Drive:";
+          modalSyntax.textContent = "[HO TEN] + [SDT ZALO] + BO AI 299";
+        } else {
+          modalTitle.textContent = "Đăng ký Khóa học Làm Chủ Nền Số (1.200.000đ)";
+          modalDesc.textContent = "Trọn khóa 4–5 buổi thực chiến Google Meet (tối đa 8 học viên/lớp) + Tặng kèm miễn phí Bộ Sản Phẩm Số 299.000đ. Gửi cú pháp sau vào nhóm Zalo để giữ suất:";
+          modalSyntax.textContent = "[HO TEN] + [SDT ZALO] + KHOA HOC";
+        }
+        modal.classList.add("show");
+      };
+
+      function hideModal() {
+        modal.classList.remove("show");
+      }
+
+      closeModal.addEventListener("click", hideModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) hideModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") hideModal();
+      });
+
+      copySyntaxBtn.addEventListener("click", function () {
+        copyText(modalSyntax.textContent.trim(), "Đã sao chép cú pháp đăng ký!");
+      });
+    })();
+  </script>
+</body>
+</html>
